@@ -1,13 +1,22 @@
 package pers.reid.bigdata.www.dga;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import pers.reid.bigdata.www.dga.meta.service.TableMetaInfoService;
 
 @SpringBootTest
 class MainTests {
+    @Autowired
+    private TableMetaInfoService tableMetaInfoService;
+
 
     @Test
     void contextLoads() {
     }
 
+    @Test
+    void test() {
+        tableMetaInfoService.init("gmall", "2022-06-08");
+    }
 }

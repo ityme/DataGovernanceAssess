@@ -2,6 +2,7 @@ package pers.reid.bigdata.www.dga.meta.service;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
 import org.apache.thrift.TException;
+import org.springframework.beans.factory.annotation.Value;
 import pers.reid.bigdata.www.dga.meta.bean.TableMetaInfo;
 import com.baomidou.mybatisplus.extension.service.IService;
 
@@ -13,6 +14,10 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * @since 2024-03-15
  */
 
+@DS("dga")
 public interface TableMetaInfoService extends IService<TableMetaInfo> {
-    public void init(String databaseName, String assessDate);
+    //NOTE 初始化,提取元数据
+    // 指定库, 指定考评日期. 支持指定日期进行考评分析
+    // assessDate: "2022-06-08", "all", "between 2022-06-08 and 2022-06-09"
+    void init(String dbName, String assessDate);
 }
