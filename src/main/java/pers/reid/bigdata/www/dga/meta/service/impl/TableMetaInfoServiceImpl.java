@@ -13,9 +13,11 @@ import org.apache.hadoop.hive.metastore.IMetaStoreClient;
 import org.apache.hadoop.hive.metastore.api.MetaException;
 import org.apache.hadoop.hive.metastore.api.Table;
 import org.apache.hadoop.hive.metastore.conf.MetastoreConf;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import pers.reid.bigdata.www.dga.meta.bean.TableMetaInfo;
 import pers.reid.bigdata.www.dga.meta.mapper.TableMetaInfoMapper;
+import pers.reid.bigdata.www.dga.meta.service.TableMetaInfoExtraService;
 import pers.reid.bigdata.www.dga.meta.service.TableMetaInfoService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
@@ -43,6 +45,8 @@ public class TableMetaInfoServiceImpl extends ServiceImpl<TableMetaInfoMapper, T
     // 4. 基于MySQL中的元数据信息进行考评分析
     // 5. 考评结果写入数据库
 
+    @Autowired
+    private TableMetaInfoExtraService tableMetaInfoExtraService;
 
     // 从配置文件中读取配置，赋值到属性上
     @Value("${custom.hive.metastore.uris}")
@@ -149,5 +153,6 @@ public class TableMetaInfoServiceImpl extends ServiceImpl<TableMetaInfoMapper, T
         // Fixme BUG ERROR LOW
         this.remove(new QueryWrapper<TableMetaInfo>().eq("assess_date", assessDate));
         this.saveBatch(buff);
+        tableMetaInfoExtraService.init(buff);
     }
 }
