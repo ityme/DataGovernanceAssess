@@ -51,3 +51,47 @@ CREATE TABLE IF NOT EXISTS dga.table_meta_info_extra
  CONSTRAINT table_meta_info_extra_pk
    UNIQUE (table_name, schema_name))
   COMMENT '元数据表附加信息';
+
+
+
+CREATE TABLE IF NOT EXISTS governance_metric
+(id                 BIGINT AUTO_INCREMENT COMMENT 'id'
+   PRIMARY KEY,
+ metric_name        VARCHAR(200)  NULL COMMENT '指标名称',
+ metric_code        VARCHAR(200)  NULL COMMENT '指标编码',
+ metric_desc        VARCHAR(2000) NULL COMMENT '指标描述',
+ governance_type    VARCHAR(20)   NULL COMMENT '治理类型',
+ metric_params_json VARCHAR(2000) NULL COMMENT '指标参数',
+ governance_url     VARCHAR(500)  NULL COMMENT '治理连接',
+ skip_assess_tables VARCHAR(2000) NULL COMMENT '跳过考评的表名(多表逗号分割)',
+ is_disabled        VARCHAR(1)    NULL COMMENT '是否启用')
+  COMMENT '考评指标参数表';
+
+CREATE TABLE IF NOT EXISTS governance_type
+(id          BIGINT NOT NULL AUTO_INCREMENT COMMENT 'id',
+ type_code   VARCHAR(200)   DEFAULT NULL COMMENT '治理项类型编码',
+ type_desc   VARCHAR(2000)  DEFAULT NULL COMMENT '治理项类型描述',
+ type_weight DECIMAL(10, 2) DEFAULT NULL COMMENT '治理类型权重',
+ PRIMARY KEY (id)) ENGINE = InnoDB
+                   AUTO_INCREMENT = 6
+                   DEFAULT CHARSET = utf8mb4 COMMENT ='治理考评类别权重表';
+
+
+CREATE TABLE IF NOT EXISTS governance_assess_detail
+(id                   BIGINT NOT NULL AUTO_INCREMENT COMMENT 'id',
+ assess_date          VARCHAR(20)    DEFAULT NULL COMMENT '考评日期',
+ table_name           VARCHAR(200)   DEFAULT NULL COMMENT '表名',
+ schema_name          VARCHAR(200)   DEFAULT NULL COMMENT '库名',
+ metric_id            VARCHAR(200)   DEFAULT NULL COMMENT '指标项id',
+ metric_name          VARCHAR(200)   DEFAULT NULL COMMENT '指标项名称',
+ governance_type      VARCHAR(200)   DEFAULT NULL COMMENT '治理类型',
+ tec_owner            VARCHAR(200)   DEFAULT NULL COMMENT '技术负责人',
+ assess_score         DECIMAL(10, 2) DEFAULT NULL COMMENT '考评得分',
+ assess_problem       VARCHAR(2000)  DEFAULT NULL COMMENT '考评问题项',
+ assess_comment       VARCHAR(2000)  DEFAULT NULL COMMENT '考评备注',
+ is_assess_exception  VARCHAR(1)     DEFAULT '0' COMMENT '考评是否异常',
+ assess_exception_msg VARCHAR(2000)  DEFAULT NULL COMMENT '异常信息',
+ governance_url       VARCHAR(2000)  DEFAULT NULL COMMENT '治理处理路径',
+ create_time          DATETIME       DEFAULT NULL COMMENT '创建日期',
+ PRIMARY KEY (id)) ENGINE = InnoDB
+                   DEFAULT CHARSET = utf8mb4 COMMENT ='治理考评结果明细';
