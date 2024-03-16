@@ -13,4 +13,6 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface GovernanceAssessDetailService extends IService<GovernanceAssessDetail> {
 
+    // 核心考评方法
+    void mainAssess(String assessDate);
 }

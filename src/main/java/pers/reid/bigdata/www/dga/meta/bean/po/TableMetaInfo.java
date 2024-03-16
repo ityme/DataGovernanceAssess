@@ -39,6 +39,7 @@ public class TableMetaInfo implements Serializable {
     /**
      * 表名
      */
+
     @JsonProperty(value = "tableName")
     private String tableName;
 

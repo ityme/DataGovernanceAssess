@@ -1,6 +1,8 @@
 package pers.reid.bigdata.www.dga.meta.service;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
+import org.apache.ibatis.annotations.Param;
+import org.springframework.stereotype.Service;
 import pers.reid.bigdata.www.dga.meta.bean.po.TableMetaInfo;
 import com.baomidou.mybatisplus.extension.service.IService;
 import pers.reid.bigdata.www.dga.meta.bean.qo.TableMetaInfoQo;
@@ -24,4 +26,8 @@ public interface TableMetaInfoService extends IService<TableMetaInfo> {
 
     List<TableMetaInfo> getTableMetaInfoList(TableMetaInfoQo q);
     Long getTotalCount(TableMetaInfoQo q);
+
+    List<TableMetaInfo> getJoinInfoList(String assessDate);
+
+
 }

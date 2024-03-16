@@ -210,4 +210,9 @@ public class TableMetaInfoServiceImpl extends ServiceImpl<TableMetaInfoMapper, T
 
         return this.getBaseMapper().totalCountQuery(sqlBuilder.toString());
     }
+
+    @Override
+    public List<TableMetaInfo> getJoinInfoList(String assessDate) {
+        return this.getBaseMapper().getJoinInfoList(assessDate);
+    }
 }

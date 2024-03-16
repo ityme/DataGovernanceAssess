@@ -1,5 +1,6 @@
 package pers.reid.bigdata.www.dga.governance.mapper;
 
+import com.baomidou.dynamic.datasource.annotation.DS;
 import pers.reid.bigdata.www.dga.governance.bean.po.GovernanceAssessDetail;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
@@ -13,6 +14,7 @@ import org.apache.ibatis.annotations.Mapper;
  * @since 2024-03-16
  */
 @Mapper
+@DS("dga")
 public interface GovernanceAssessDetailMapper extends BaseMapper<GovernanceAssessDetail> {
 
 }
