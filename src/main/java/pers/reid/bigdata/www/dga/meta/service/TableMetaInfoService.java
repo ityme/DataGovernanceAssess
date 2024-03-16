@@ -23,5 +23,5 @@ public interface TableMetaInfoService extends IService<TableMetaInfo> {
     void init(String dbName, String assessDate);
 
     List<TableMetaInfo> getTableMetaInfoList(TableMetaInfoQo q);
-    long getTotalCount(TableMetaInfoQo q);
+    Long getTotalCount(TableMetaInfoQo q);
 }

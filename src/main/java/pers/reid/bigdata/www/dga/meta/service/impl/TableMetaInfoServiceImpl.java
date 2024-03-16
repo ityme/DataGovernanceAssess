@@ -22,6 +22,7 @@ import pers.reid.bigdata.www.dga.meta.service.TableMetaInfoExtraService;
 import pers.reid.bigdata.www.dga.meta.service.TableMetaInfoService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
+import pers.reid.bigdata.www.dga.util.SqlUtils;
 
 import javax.annotation.PostConstruct;
 import java.net.URI;
@@ -157,15 +158,56 @@ public class TableMetaInfoServiceImpl extends ServiceImpl<TableMetaInfoMapper, T
     }
 
 
-
     public List<TableMetaInfo> getTableMetaInfoList(TableMetaInfoQo q) {
-        return new ArrayList<>();
+        // 因为条件是动态的， 需要在service中提前对sql进行处理
+        StringBuilder sqlBuilder = new StringBuilder("SELECT \n" + "ti.id , " + "ti.table_name, ti.schema_name, ti" +
+                ".table_size , ti.table_total_size , ti.table_comment ,\n" + "ti.table_last_modify_time ,ti" +
+                ".table_last_access_time , \n" + "te.tec_owner_user_name , te.busi_owner_user_name \n" + "FROM " +
+                "table_meta_info ti \n" + "JOIN  table_meta_info_extra te \n" + "ON  ti.schema_name = te.schema_name " +
+                "AND ti.table_name = te.table_name \n" + "WHERE ti.assess_date = ( SELECT MAX(assess_date) FROM " +
+                "table_meta_info ) ");
+
+        // 条件: schemaName
+        if (q.getSchemaName() != null && !q.getSchemaName().trim().isEmpty()) {
+            sqlBuilder.append(" AND ti.schema_name = '" + SqlUtils.filterUnsafeSql(q.getSchemaName()) + "'");
+        }
+        // 条件: tableName
+        if (q.getTableName() != null && !q.getTableName().trim().isEmpty()) {
+            sqlBuilder.append(" AND ti.table_name like '%" + SqlUtils.filterUnsafeSql(q.getTableName()) + "%'");
+        }
+        // 条件: dwLevel
+        if (q.getDwLevel() != null && !q.getDwLevel().trim().isEmpty()) {
+            sqlBuilder.append(" AND te.dw_level = '" + SqlUtils.filterUnsafeSql(q.getDwLevel()) + "'");
+        }
+
+        // 分页
+        sqlBuilder.append(" limit " + (q.getPageNo() - 1) * q.getPageSize() + " , " + q.getPageSize());
+
+
+        return this.getBaseMapper().pageListQuery(sqlBuilder.toString());
     }
 
 
-    public long getTotalCount(TableMetaInfoQo q) {
-        return 1L;
+    public Long getTotalCount(TableMetaInfoQo q) {
+                // 因为条件是动态的， 需要在service中提前对sql进行处理
+        StringBuilder sqlBuilder = new StringBuilder("SELECT \n" + "count(ti.id)" +   "FROM " +
+                "table_meta_info ti \n" + "JOIN  table_meta_info_extra te \n" + "ON  ti.schema_name = te.schema_name " +
+                "AND ti.table_name = te.table_name \n" + "WHERE ti.assess_date = ( SELECT MAX(assess_date) FROM " +
+                "table_meta_info ) ");
+
+        // 条件: schemaName
+        if (q.getSchemaName() != null && !q.getSchemaName().trim().isEmpty()) {
+            sqlBuilder.append(" AND ti.schema_name = '" + SqlUtils.filterUnsafeSql(q.getSchemaName()) + "'");
+        }
+        // 条件: tableName
+        if (q.getTableName() != null && !q.getTableName().trim().isEmpty()) {
+            sqlBuilder.append(" AND ti.table_name like '%" + SqlUtils.filterUnsafeSql(q.getTableName()) + "%'");
+        }
+        // 条件: dwLevel
+        if (q.getDwLevel() != null && !q.getDwLevel().trim().isEmpty()) {
+            sqlBuilder.append(" AND te.dw_level = '" + SqlUtils.filterUnsafeSql(q.getDwLevel()) + "'");
+        }
+
+        return this.getBaseMapper().totalCountQuery(sqlBuilder.toString());
     }
-
-
 }

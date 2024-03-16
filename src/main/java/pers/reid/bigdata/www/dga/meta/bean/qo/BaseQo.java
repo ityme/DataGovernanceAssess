@@ -1,8 +1,10 @@
 package pers.reid.bigdata.www.dga.meta.bean.qo;
 
 
+import lombok.Data;
 
-public abstract class BaseQo {
+@Data
+public class BaseQo {
     public Integer pageSize;
     public Integer pageNo;
 }
