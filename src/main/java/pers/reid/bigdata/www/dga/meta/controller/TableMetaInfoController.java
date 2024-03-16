@@ -4,9 +4,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import pers.reid.bigdata.www.dga.meta.bean.TableMetaInfo;
+import pers.reid.bigdata.www.dga.meta.bean.po.TableMetaInfo;
+import pers.reid.bigdata.www.dga.meta.bean.qo.TableMetaInfoQo;
+import pers.reid.bigdata.www.dga.meta.bean.vo.TableMetaInfoVo;
+import pers.reid.bigdata.www.dga.meta.bean.vo.VoWrapper;
 import pers.reid.bigdata.www.dga.meta.service.TableMetaInfoService;
-import pers.reid.bigdata.www.dga.meta.service.impl.TableMetaInfoServiceImpl;
 
 import java.util.List;
 
@@ -25,8 +27,12 @@ public class TableMetaInfoController {
     @Autowired
     TableMetaInfoService tableMetaInfoService;
 
+
     @GetMapping("")
-    public List<TableMetaInfo> get() {
-        return tableMetaInfoService.lambdaQuery().list();
+    public String tableList (TableMetaInfoQo tmq) {
+        List<TableMetaInfo> list = tableMetaInfoService.getTableMetaInfoList(tmq);
+        Long totalCount = tableMetaInfoService.getTotalCount(tmq);
+
+        return VoWrapper.listJSONify(totalCount, list);
     }
 }

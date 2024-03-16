@@ -3,7 +3,7 @@
 <mapper namespace="pers.reid.bigdata.www.dga.meta.mapper.TableMetaInfoMapper">
 
     <!-- 通用查询映射结果 -->
-    <resultMap id="BaseResultMap" type="pers.reid.bigdata.www.dga.meta.bean.TableMetaInfo">
+    <resultMap id="BaseResultMap" type="pers.reid.bigdata.www.dga.meta.bean.po.TableMetaInfo">
         <id column="id" property="id" />
         <result column="table_name" property="tableName" />
         <result column="schema_name" property="schemaName" />

@@ -1,4 +1,4 @@
-package pers.reid.bigdata.www.dga.meta.bean;
+package pers.reid.bigdata.www.dga.meta.bean.po;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;

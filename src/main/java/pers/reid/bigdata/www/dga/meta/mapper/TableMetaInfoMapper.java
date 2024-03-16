@@ -1,7 +1,7 @@
 package pers.reid.bigdata.www.dga.meta.mapper;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
-import pers.reid.bigdata.www.dga.meta.bean.TableMetaInfo;
+import pers.reid.bigdata.www.dga.meta.bean.po.TableMetaInfo;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 

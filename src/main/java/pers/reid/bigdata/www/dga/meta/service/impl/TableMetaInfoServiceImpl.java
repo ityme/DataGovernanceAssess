@@ -15,7 +15,8 @@ import org.apache.hadoop.hive.metastore.api.Table;
 import org.apache.hadoop.hive.metastore.conf.MetastoreConf;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import pers.reid.bigdata.www.dga.meta.bean.TableMetaInfo;
+import pers.reid.bigdata.www.dga.meta.bean.po.TableMetaInfo;
+import pers.reid.bigdata.www.dga.meta.bean.qo.TableMetaInfoQo;
 import pers.reid.bigdata.www.dga.meta.mapper.TableMetaInfoMapper;
 import pers.reid.bigdata.www.dga.meta.service.TableMetaInfoExtraService;
 import pers.reid.bigdata.www.dga.meta.service.TableMetaInfoService;
@@ -139,7 +140,6 @@ public class TableMetaInfoServiceImpl extends ServiceImpl<TableMetaInfoMapper, T
         }
     }
 
-
     @SneakyThrows
     @Override
     public void init(String dbName, String assessDate) {
@@ -155,4 +155,17 @@ public class TableMetaInfoServiceImpl extends ServiceImpl<TableMetaInfoMapper, T
         this.saveBatch(buff);
         tableMetaInfoExtraService.init(buff);
     }
+
+
+
+    public List<TableMetaInfo> getTableMetaInfoList(TableMetaInfoQo q) {
+        return new ArrayList<>();
+    }
+
+
+    public long getTotalCount(TableMetaInfoQo q) {
+        return 1L;
+    }
+
+
 }

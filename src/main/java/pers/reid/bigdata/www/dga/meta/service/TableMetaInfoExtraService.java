@@ -1,8 +1,8 @@
 package pers.reid.bigdata.www.dga.meta.service;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
-import pers.reid.bigdata.www.dga.meta.bean.TableMetaInfo;
-import pers.reid.bigdata.www.dga.meta.bean.TableMetaInfoExtra;
+import pers.reid.bigdata.www.dga.meta.bean.po.TableMetaInfo;
+import pers.reid.bigdata.www.dga.meta.bean.po.TableMetaInfoExtra;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 import java.util.List;

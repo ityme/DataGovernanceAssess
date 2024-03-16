@@ -1,16 +1,14 @@
 package pers.reid.bigdata.www.dga.meta.service.impl;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import pers.reid.bigdata.www.dga.constant.Const;
-import pers.reid.bigdata.www.dga.meta.bean.TableMetaInfo;
-import pers.reid.bigdata.www.dga.meta.bean.TableMetaInfoExtra;
+import pers.reid.bigdata.www.dga.meta.bean.po.TableMetaInfo;
+import pers.reid.bigdata.www.dga.meta.bean.po.TableMetaInfoExtra;
 import pers.reid.bigdata.www.dga.meta.mapper.TableMetaInfoExtraMapper;
 import pers.reid.bigdata.www.dga.meta.service.TableMetaInfoExtraService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;

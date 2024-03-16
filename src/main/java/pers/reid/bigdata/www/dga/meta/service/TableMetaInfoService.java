@@ -1,10 +1,11 @@
 package pers.reid.bigdata.www.dga.meta.service;
 
 import com.baomidou.dynamic.datasource.annotation.DS;
-import org.apache.thrift.TException;
-import org.springframework.beans.factory.annotation.Value;
-import pers.reid.bigdata.www.dga.meta.bean.TableMetaInfo;
+import pers.reid.bigdata.www.dga.meta.bean.po.TableMetaInfo;
 import com.baomidou.mybatisplus.extension.service.IService;
+import pers.reid.bigdata.www.dga.meta.bean.qo.TableMetaInfoQo;
+
+import java.util.List;
 
 /**
  * <p>
@@ -20,4 +21,7 @@ public interface TableMetaInfoService extends IService<TableMetaInfo> {
     // 指定库, 指定考评日期. 支持指定日期进行考评分析
     // assessDate: "2022-06-08", "all", "between 2022-06-08 and 2022-06-09"
     void init(String dbName, String assessDate);
+
+    List<TableMetaInfo> getTableMetaInfoList(TableMetaInfoQo q);
+    long getTotalCount(TableMetaInfoQo q);
 }
