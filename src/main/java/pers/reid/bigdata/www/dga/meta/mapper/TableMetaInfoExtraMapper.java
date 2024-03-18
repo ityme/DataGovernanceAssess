@@ -13,7 +13,6 @@ import org.apache.ibatis.annotations.Mapper;
  * @since 2024-03-15
  */
 @Mapper
-@DS("dga")
 public interface TableMetaInfoExtraMapper extends BaseMapper<TableMetaInfoExtra> {
 
 }

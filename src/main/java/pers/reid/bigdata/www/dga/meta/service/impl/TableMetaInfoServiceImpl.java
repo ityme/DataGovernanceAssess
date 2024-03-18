@@ -159,6 +159,7 @@ public class TableMetaInfoServiceImpl extends ServiceImpl<TableMetaInfoMapper, T
 
 
     public List<TableMetaInfo> getTableMetaInfoList(TableMetaInfoQo q) {
+        // BUG 在server中直接使用sql字符串, 是非常非常丑陋的
         // 因为条件是动态的， 需要在service中提前对sql进行处理
         StringBuilder sqlBuilder = new StringBuilder("SELECT \n" + "ti.id , " + "ti.table_name, ti.schema_name, ti" +
                 ".table_size , ti.table_total_size , ti.table_comment ,\n" + "ti.table_last_modify_time ,ti" +
@@ -209,10 +210,5 @@ public class TableMetaInfoServiceImpl extends ServiceImpl<TableMetaInfoMapper, T
         }
 
         return this.getBaseMapper().totalCountQuery(sqlBuilder.toString());
-    }
-
-    @Override
-    public List<TableMetaInfo> getJoinInfoList(String assessDate) {
-        return this.getBaseMapper().getJoinInfoList(assessDate);
     }
 }
