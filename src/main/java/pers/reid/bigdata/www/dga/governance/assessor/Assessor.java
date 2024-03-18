@@ -15,7 +15,7 @@ public abstract class Assessor {
     public final GovernanceAssessDetail doAssess(String assessDate, TableMetaInfo table, GovernanceMetric metric,
                                                  GovernanceAssessDetail note) {
         System.out.printf("start :---:  考评日期: %s 考评表: %s 考评指标表: %s 记录表: %s \n", assessDate, table.getTableName(),
-                metric.getMetricName(), note);
+                metric.getMetricName(), note.getClass().getSimpleName());
 
         // 定义考评的整个流程
         // 1. 给governanceAssessDetail对象中的字段赋值
