@@ -36,6 +36,11 @@ public abstract class Assessor {
             note.setAssessProblem(scoreInfo.getProblem());
             note.setAssessComment(scoreInfo.getComment());
         } catch (Exception e) {
+
+            System.out.println("============================");
+            e.printStackTrace();
+            System.out.println("============================");
+
             // 考评过程中出现异常
             note.setIsAssessException("1");
             // 异常信息 获取完整的堆栈信息. 通用代码,没必要研究什么意思.
