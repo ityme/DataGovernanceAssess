@@ -9,7 +9,7 @@ import java.io.StringWriter;
 import java.math.BigDecimal;
 import java.util.Date;
 
-public abstract class BaseAssessor {
+public abstract class Assessor {
 
 
     public final GovernanceAssessDetail doAssess(String assessDate, TableMetaInfo table, GovernanceMetric metric,
@@ -31,7 +31,9 @@ public abstract class BaseAssessor {
         note.setAssessScore(BigDecimal.TEN);
         // 异常信息处理
         try {
-            note = run(assessDate, table, metric, note);
+            ScoreInfo scoreInfo = run(assessDate, table, metric);
+            note.setAssessScore(scoreInfo.getScore());
+            note.setAssessProblem(scoreInfo.getDesc());
         } catch (Exception e) {
             // 考评过程中出现异常
             note.setIsAssessException("1");
@@ -53,7 +55,6 @@ public abstract class BaseAssessor {
         return note;
     }
 
-    public abstract GovernanceAssessDetail run(String assessDate, TableMetaInfo table, GovernanceMetric metric,
-                                               GovernanceAssessDetail note);
+    public abstract ScoreInfo run(String assessDate, TableMetaInfo table, GovernanceMetric metric);
 
 }
