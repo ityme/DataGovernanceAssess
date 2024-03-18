@@ -14,5 +14,6 @@ import java.math.BigDecimal;
 public class ScoreInfo {
     // 记录临时的打分结果.
     private BigDecimal score;
-    private String desc;
+    private String problem;
+    private String comment;
 }

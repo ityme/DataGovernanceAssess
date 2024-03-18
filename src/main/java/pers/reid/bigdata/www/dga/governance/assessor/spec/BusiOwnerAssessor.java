@@ -14,11 +14,11 @@ import java.math.BigDecimal;
 public class BusiOwnerAssessor extends Assessor {
     @Override
     public ScoreInfo run(String assessDate, TableMetaInfo table, GovernanceMetric metric) {
-        ScoreInfo scoreInfo = new ScoreInfo(BigDecimal.TEN, null);
+        ScoreInfo scoreInfo = new ScoreInfo(BigDecimal.TEN, null, null);
         String busiOwnerUserName = table.getTableMetaInfoExtra().getBusiOwnerUserName();
         if (busiOwnerUserName == null || Const.BUSI_OWNER_UNSET.equals(busiOwnerUserName)) {
             scoreInfo.setScore(BigDecimal.ZERO);
-            scoreInfo.setDesc("未设定业务负责人");
+            scoreInfo.setProblem("未设定业务负责人");
         }
         return scoreInfo;
     }

@@ -33,7 +33,8 @@ public abstract class Assessor {
         try {
             ScoreInfo scoreInfo = run(assessDate, table, metric);
             note.setAssessScore(scoreInfo.getScore());
-            note.setAssessProblem(scoreInfo.getDesc());
+            note.setAssessProblem(scoreInfo.getProblem());
+            note.setAssessComment(scoreInfo.getComment());
         } catch (Exception e) {
             // 考评过程中出现异常
             note.setIsAssessException("1");
